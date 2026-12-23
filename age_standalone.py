@@ -53,7 +53,7 @@ while bmon == '':
     except ValueError:
         print('*sigh* NUMBERSSSSS!')
     else:
-        if bmon < 0 or bmon > 12:
+        if bmon not in range(1, 13):
             print('Please input a valid month')
             bmon = ''
         elif (birth_year == year) and (bmon > month):

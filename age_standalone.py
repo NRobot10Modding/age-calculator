@@ -11,14 +11,14 @@ birth_year = ''
 
 #-----------Prep---------
 
-def getDay():
+def getDay(dMonth):
     global leap
     leap = False
     global monDays
-    if month in (1, 3, 5, 7, 8, 10, 12):
+    if dMonth in (1, 3, 5, 7, 8, 10, 12):
         monDays = 31
 
-    if month == 2:
+    elif dMonth == 2:
         leap = (year - 2000) / 4
         if not isinstance(leap, int):
             monDays = 28
@@ -27,7 +27,7 @@ def getDay():
             monDays = 29
             leap = True
 
-    if month in (4, 6, 9, 11):
+    elif dMonth in (4, 6, 9, 11):
         monDays = 30
     print(f'Year: {year}')
     print(f'Month: {month}')
@@ -37,7 +37,7 @@ def getDay():
 
 #--------Get user data----------
 
-getDay()
+getDay(month)
 while birth_year == '':
     try:
         birth_year = int(input('Year? '))
@@ -83,8 +83,7 @@ if month > bmon:
     if day > bday:
         actualAge = f'You are {yearAge} years, {monAge} months and {dayAge} days old'
     else:
-        month = bmon
-        getDay()
+        getDay(bmon)
         actualAge = f'You are {yearAge} years, {monAge} months and {(monDays - bday) + day} days old'
 else:
     if (12 - bmon) + month == 12:
@@ -102,8 +101,7 @@ else:
         if day > bday:
             actualAge = f'You are {actY} years, {actMonth} months and {dayAge} days old'
         else:
-            month = bmon
-            getDay()
+            getDay(bmon)
             actualAge = f'You are {actY} years, {actMonth - 1} months and {((monDays - bday) + day) + 1} days old'
 if (bmon == month) and ((dayAge * -1) <= 14):
     wait = dayAge * -1

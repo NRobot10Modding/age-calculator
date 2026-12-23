@@ -14,15 +14,15 @@ bdayBox = document.querySelector("#dayIn")
 
 #-----------Prep---------
 
-def getDay():
+def getDay(dMonth):
 
     global leap
     leap = False
     global monDays
-    if month in (1, 3, 5, 7, 8, 10, 12):
+    if dMonth in (1, 3, 5, 7, 8, 10, 12):
         monDays = 31
 
-    if month == 2:
+    if dMonth == 2:
         leap = (year - 2000) / 4
         if not isinstance(leap, int):
             monDays = 28
@@ -31,7 +31,7 @@ def getDay():
             monDays = 29
             leap = True
 
-    if month in (4, 6, 9, 11):
+    if dMonth in (4, 6, 9, 11):
         monDays = 30
     print(f'Year: {year}')
     print(f'Month: {month}')
@@ -53,7 +53,7 @@ def run(event):
     month = lt().tm_mon
     day = lt().tm_mday
 
-    getDay()
+    getDay(month)
     
     try:
         birth_year = int(byearBox.value)
@@ -126,8 +126,7 @@ def run(event):
         if day > bday:
             actualAge = f'You are {yearAge} years, {monAge} months and {dayAge} days old'
         else:
-            month = bmon
-            getDay()
+            getDay(bmon)
             actualAge = f'You are {yearAge} years, {monAge} months and {(monDays - bday) + day} days old'
     else:
         if (12 - bmon) + month == 12:
@@ -145,8 +144,7 @@ def run(event):
             if day > bday:
                 actualAge = f'You are {actY} years, {actMonth} months and {dayAge} days old'
             else:
-                month = bmon
-                getDay()
+                getDay(bmon)
                 actualAge = f'You are {actY} years, {actMonth - 1} months and {((monDays - bday) + day) + 1} days old'
     if (bmon == month) and ((dayAge * -1) in range(0, 15)):
         bdaySoon = True

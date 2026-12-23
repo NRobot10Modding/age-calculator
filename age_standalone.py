@@ -20,7 +20,8 @@ def getDay(dMonth):
 
     elif dMonth == 2:
         leap = (year - 2000) / 4
-        if not isinstance(leap, int):
+        leapInt = int((year - 2000) / 4)
+        if not (leap == leapInt):
             monDays = 28
             leap = False
         else:

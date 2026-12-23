@@ -76,7 +76,7 @@ def run(event):
         monErrorOut.innerText = "Please input a valid integer"
         output_div.innerText = ""
     else:
-        if bmon < 0 or bmon > 12:
+        if bmon not in range(1, 13):
             monErrorOut.innerText = "Please input a valid month"
             output_div.innerText = ""
             incorrectMonthInput = True

@@ -22,7 +22,7 @@ def getDay(dMonth):
     if dMonth in (1, 3, 5, 7, 8, 10, 12):
         monDays = 31
 
-    if dMonth == 2:
+    elif dMonth == 2:
         leap = (year - 2000) / 4
         if not isinstance(leap, int):
             monDays = 28
@@ -31,7 +31,7 @@ def getDay(dMonth):
             monDays = 29
             leap = True
 
-    if dMonth in (4, 6, 9, 11):
+    elif dMonth in (4, 6, 9, 11):
         monDays = 30
     print(f'Year: {year}')
     print(f'Month: {month}')
